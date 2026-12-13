@@ -11,6 +11,9 @@ wake_up_screenshots/
 # Backup files
 data/backups/
 
+# 保存の途中の一時ファイル(TableRepository.save。ふつうは残らない)
+data/v2/*.tsv.tmp
+
 # Local-only admin pages (not for production/staging)
 pages/*_Admin.py
 pages/*_Preview.py

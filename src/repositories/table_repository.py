@@ -3,12 +3,14 @@
 
 data/v2/ の5つのテーブルを、スキーマ(src/models/schema.py)に沿って読み書きします。
 保存するときは毎回、決まった順(docs/specs/data-model.md「並び順」)に並べ直します。
+保存は、5つを一時ファイルに書いてから置き換えます。
 """
 
 import logging
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict
+from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 
@@ -16,6 +18,9 @@ from src.exceptions.errors import DataLoadError, DataSaveError
 from src.models.schema import ALL_SCHEMAS, TableSchema
 
 logger = logging.getLogger(__name__)
+
+# 保存の途中の一時ファイルの名前の末尾(<テーブル>.tsv.tmp)
+TEMPORARY_SUFFIX = ".tmp"
 
 
 @dataclass
@@ -67,6 +72,12 @@ def sort_table(name: str, df: pd.DataFrame, dataset: Dataset) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
+def _write_tsv(path: Path, df: pd.DataFrame) -> None:
+    """1テーブルを TSV に書く(UTF-8、LF、タブ区切り)"""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        df.to_csv(f, sep="\t", index=False, lineterminator="\n")
+
+
 class TableRepository:
     """data/v2/ のようなディレクトリの5テーブルを読み書きする"""
 
@@ -102,16 +113,90 @@ class TableRepository:
         """5テーブルをまとめて読む"""
         return Dataset({s.name: self.load_table(s) for s in ALL_SCHEMAS})
 
+    def _temporary_path(self, schema: TableSchema) -> Path:
+        return self.directory / (schema.filename + TEMPORARY_SUFFIX)
+
     def save(self, dataset: Dataset) -> None:
-        """5テーブルを、決まった順に並べ直して保存する(UTF-8、LF、タブ区切り)"""
-        self.directory.mkdir(parents=True, exist_ok=True)
+        """5テーブルを、決まった順に並べ直して保存する(UTF-8、LF、タブ区切り)
+
+        5つを一時ファイル(<テーブル>.tsv.tmp)に書き終えてから置き換える。途中で失敗したら
+        元のファイルは保存の前のまま(置き換え済みのものは元に戻す)で、DataSaveError を投げる。
+        """
+        # 1. 準備: ファイルに触れる前に、5つを整えて並べ直す
+        prepared: List[Tuple[TableSchema, pd.DataFrame]] = []
         for schema in ALL_SCHEMAS:
             df = dataset[schema.name].reindex(columns=list(schema.columns)).fillna("").astype(str)
-            df = sort_table(schema.name, df, dataset)
+            prepared.append((schema, sort_table(schema.name, df, dataset)))
+        try:
+            originals = self._write_temporaries(prepared)  # 2. 書く
+            self._replace_all(originals)  # 3. 置き換える
+        finally:
+            self._remove_temporaries()
+        for schema, df in prepared:
+            logger.info("保存しました: %s (%d 行)", self.path(schema), len(df))
+
+    def _write_temporaries(self, prepared: List[Tuple[TableSchema, pd.DataFrame]]) -> Dict[str, Optional[bytes]]:
+        """5つを一時ファイルに書き、元の中身(無ければ None)を返す。失敗は DataSaveError"""
+        path = self.directory
+        try:
+            self.directory.mkdir(parents=True, exist_ok=True)
+            for schema, df in prepared:
+                path = self.path(schema)
+                _write_tsv(self._temporary_path(schema), df)
+            originals: Dict[str, Optional[bytes]] = {}
+            for schema, _ in prepared:
+                path = self.path(schema)
+                originals[schema.name] = path.read_bytes() if path.exists() else None
+        except OSError as e:
+            raise DataSaveError(file_path=str(path), message=f"{e}(5つのテーブルは変えていません)") from e
+        return originals
+
+    def _replace_all(self, originals: Dict[str, Optional[bytes]]) -> None:
+        """一時ファイルを本来の名前に置き換える。途中で失敗したら、置き換え済みを元に戻す"""
+        replaced: List[TableSchema] = []
+        for schema in ALL_SCHEMAS:
             path = self.path(schema)
             try:
-                with open(path, "w", encoding="utf-8", newline="\n") as f:
-                    df.to_csv(f, sep="\t", index=False, lineterminator="\n")
+                os.replace(self._temporary_path(schema), path)
             except OSError as e:
-                raise DataSaveError(file_path=str(path), message=str(e))
-            logger.info("保存しました: %s (%d 行)", path, len(df))
+                failed = self._restore(replaced, originals)
+                if failed:
+                    message = (
+                        f"{e}(元に戻せなかったテーブルがあります: {', '.join(failed)}。"
+                        "これらは新しい内容、残りは保存の前のままです)"
+                    )
+                else:
+                    message = f"{e}(置き換えの途中で失敗したので元に戻しました。5つのテーブルは保存の前のままです)"
+                raise DataSaveError(file_path=str(path), message=message) from e
+            replaced.append(schema)
+
+    def _restore(self, replaced: List[TableSchema], originals: Dict[str, Optional[bytes]]) -> List[str]:
+        """置き換え済みのテーブルを元の中身に戻す。戻せなかったファイル名(ALL_SCHEMAS の順)を返す"""
+        failed: List[str] = []
+        for schema in reversed(replaced):
+            path = self.path(schema)
+            temporary = self._temporary_path(schema)
+            original = originals[schema.name]
+            try:
+                if original is None:
+                    # 保存の前に無かったファイルは消す
+                    path.unlink(missing_ok=True)
+                else:
+                    # 元の中身を一時ファイルに書いてから置き換える(戻す途中でも半端なファイルを作らない)
+                    temporary.write_bytes(original)
+                    os.replace(temporary, path)
+            except OSError as e:
+                logger.error("元に戻せませんでした: %s: %s", path, e)
+                failed.append(schema.filename)
+        return failed[::-1]
+
+    def _remove_temporaries(self) -> None:
+        """残った一時ファイルを消す(例外は出さない)"""
+        if not self.directory.is_dir():
+            return
+        for schema in ALL_SCHEMAS:
+            temporary = self._temporary_path(schema)
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError as e:
+                logger.warning("一時ファイルを消せませんでした: %s: %s", temporary, e)
