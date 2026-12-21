@@ -110,4 +110,4 @@ Python 3.14・[Streamlit](https://streamlit.io/)・pandas で作り、Streamlit 
 
 ---
 
-**最終更新日**: 2026年10月22日
+**最終更新日**: 2026年12月21日
