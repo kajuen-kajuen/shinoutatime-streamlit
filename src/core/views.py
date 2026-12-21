@@ -7,6 +7,8 @@
 - filter_song_stats: 曲ごとの集計の絞り込み(Song List の検索)
 """
 
+from typing import Optional
+
 import pandas as pd
 
 from src.core.links import build_link
@@ -25,9 +27,12 @@ CONTENT_TYPE_LABELS = {"live": "配信", "short": "ショート", "video": "動�
 # 画面のリンクの文言(contents.platform → 文言)。知らない値は「リンク👻」
 LINK_LABELS = {"youtube": "YouTubeへ👻", "x": "Xへ👻", "zan": "Z-aNへ👻", "goods": "詳細ページへ👻"}
 
+# 公開期限(contents.available_until)を過ぎたコンテンツの、リンクの文言の後ろに付ける(例: Z-aNへ👻(公開終了))
+EXPIRED_LABEL_SUFFIX = "(公開終了)"
+
 VIEW_COLUMNS = [
     "content_id", "date", "no", "title", "display_title", "artist", "style", "part", "note",
-    "link", "link_label", "platform", "type", "type_label", "content_title", "song_id", "artist_id",
+    "link", "link_label", "expired", "platform", "type", "type_label", "content_title", "song_id", "artist_id",
     "search", "search_song",
 ]
 
@@ -72,6 +77,18 @@ def link_label(platform: pd.Series) -> pd.Series:
     return platform.map(lambda p: LINK_LABELS.get(p, "リンク👻"))
 
 
+def is_expired(available_until: pd.Series, today: Optional[str]) -> pd.Series:
+    """
+    公開期限を過ぎたか(bool)。期限の当日はまだ見られるので、過ぎたのは翌日から
+
+    today は YYYY-MM-DD(日本時間)。無ければ期限を見ない(すべて False)。期限が空なら、過ぎることは無い。
+    """
+    if not today:
+        return pd.Series(False, index=available_until.index)
+    until = available_until.fillna("")
+    return ((until != "") & (until < today)).astype(bool)
+
+
 def search_text(*columns: pd.Series) -> pd.Series:
     """検索用の文字列: 各列を normalize_for_match し、改行で区切ってつなぐ"""
     result = _normalized(columns[0])
@@ -80,13 +97,15 @@ def search_text(*columns: pd.Series) -> pd.Series:
     return result
 
 
-def build_performance_view(dataset: Dataset) -> pd.DataFrame:
+def build_performance_view(dataset: Dataset, today: Optional[str] = None) -> pd.DataFrame:
     """
     歌唱1件を1行にした一覧
 
     並び: 日付の新しい順 → 同じ日の中は時刻の早い順(枝番の順) → コンテンツの中は seq 昇順。
     No. はコンテンツの中での順位(1, 2, 3…)。同じ日に複数のコンテンツがあるときは「枝番-順位」。
     同じ公演の続きの部(contents.follows)は、先の部と同じ枝番で順位を続け、並びも先の部の直後にする。
+    today(YYYY-MM-DD)を渡すと、公開期限を過ぎた行の expired を True にし、リンクの文言に「(公開終了)」を付ける
+    (リンク先は残す)。渡さなければ期限を見ない。
     """
     # メンバー限定のコンテンツは、データには持つが画面には出さない(2026-10-20 決定)。
     # 同じ日の枝番も、出すコンテンツだけで数える
@@ -144,7 +163,9 @@ def build_performance_view(dataset: Dataset) -> pd.DataFrame:
     view["style"] = view["style"].where(view["style"] != "", view["default_style"])
     view["type_label"] = view["type"].map(lambda t: CONTENT_TYPE_LABELS.get(t, t))
     view["link"] = [build_link(p, u, s) for p, u, s in zip(view["platform"], view["url"], view["start"])]
-    view["link_label"] = link_label(view["platform"])
+    view["expired"] = is_expired(view["available_until"], today)
+    label = link_label(view["platform"])
+    view["link_label"] = label.where(~view["expired"], label + EXPIRED_LABEL_SUFFIX)
     view["display_title"] = display_title(view["title"], view["part"])
     # 検索語も normalize_for_match してから照合する。項目をまたいで一致しないよう改行で区切る。
     # 読み(sort_title・sort_name)も入れて、「かいじゅう」で「怪獣の花唄」を見つけられるようにする
@@ -161,15 +182,16 @@ def build_performance_view(dataset: Dataset) -> pd.DataFrame:
     return view[VIEW_COLUMNS]
 
 
-def build_song_stats(dataset: Dataset, view: pd.DataFrame = None) -> pd.DataFrame:
+def build_song_stats(dataset: Dataset, view: pd.DataFrame = None, today: Optional[str] = None) -> pd.DataFrame:
     """
     曲ごとの集計(GROUP BY song_id)
 
     歌唱回数・初歌唱日・最終歌唱日・最新のリンク・種類ごとの回数・演奏の形ごとの回数。
     切り抜きのショートは歌唱回数に数えない。並びはアーティストの読み → 曲の読み。
+    公開期限は view の expired で見る。today は、view を渡さないとき(ここで作るとき)だけ使う。
     """
     if view is None:
-        view = build_performance_view(dataset)
+        view = build_performance_view(dataset, today)
     songs = dataset["songs"].merge(
         dataset["artists"].rename(columns={"name": "artist"}), on="artist_id", how="left"
     )
@@ -187,10 +209,11 @@ def build_song_stats(dataset: Dataset, view: pd.DataFrame = None) -> pd.DataFram
         # 歌唱はあるが、どれも数えないもの(切り抜き)だけのとき。0 行のまま先へ進むと、検索用の列を作る所で落ちる
         return pd.DataFrame(columns=columns + ["search"])
 
-    # 最新のリンクは、購入ページ(音源)より動画・配信を優先する(音源しか無い曲は音源)
+    # 最新のリンクは、公開終了よりまだ見られるものを、購入ページ(音源)より動画・配信を優先する
+    # (公開終了しか無い曲は公開終了の所、音源しか無い曲は音源)
     latest = (
-        counted.assign(_not_audio=counted["type"] != "audio")
-        .sort_values(["_not_audio", "date"], kind="mergesort")
+        counted.assign(_available=~counted["expired"].astype(bool), _not_audio=counted["type"] != "audio")
+        .sort_values(["_available", "_not_audio", "date"], kind="mergesort")
         .groupby("song_id").tail(1)
     )
     # lambda や Arrow の文字列のまま集計すると曲ごとに遅い処理になるので、
