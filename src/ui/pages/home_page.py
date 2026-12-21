@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 TABLE_COLUMNS = ["配信日", "No.", "曲名", "アーティスト", "種類", "リンク"]
 
 # Home の上の案内から移るページ(楽曲リスト)。入口の Home.py から見た位置
-SONG_LIST_PAGE = "pages/99_Song_List_beta.py"
+SONG_LIST_PAGE = "pages/01_Song_List.py"
 
 # 読み込みに失敗したときの案内(Song List と同じ)
 LOAD_ERROR_HINT = "時間をおいて、ページを開き直してください。"
@@ -132,7 +132,7 @@ class HomePage:
     def _render_header(self):
         """ヘッダー領域の描画(サイト名の見出しの下の、楽曲リストへのリンクと説明)"""
         # サイドバーはスマホでは畳まれているので、押すと移れるリンクにする
-        st.page_link(SONG_LIST_PAGE, label="楽曲リスト(Song List beta)を見る", icon="🎵")
+        st.page_link(SONG_LIST_PAGE, label="楽曲リスト(Song List)を見る", icon="🎵")
         st.markdown(
             """
             こちらはVTuber「[幽音しの](https://www.774.ai/talent/shino-kasukane)」さんの配信で歌われた楽曲をまとめた非公式データベースです。
