@@ -25,7 +25,7 @@ HIDDEN_ACCESS = ("members",)
 CONTENT_TYPE_LABELS = {"live": "配信", "short": "ショート", "video": "動画", "post": "投稿", "audio": "音源"}
 
 # 画面のリンクの文言(contents.platform → 文言)。知らない値は「リンク👻」
-LINK_LABELS = {"youtube": "YouTubeへ👻", "x": "Xへ👻", "zan": "Z-aNへ👻", "goods": "詳細ページへ👻"}
+LINK_LABELS = {"youtube": "YouTubeへ👻", "x": "Xへ👻", "zan": "Z-aNへ👻", "goods": "詳細ページへ👻", "zaiko": "ZAIKOへ👻"}
 
 # 公開期限(contents.available_until)を過ぎたコンテンツの、リンクの文言の後ろに付ける(例: Z-aNへ👻(公開終了))
 EXPIRED_LABEL_SUFFIX = "(公開終了)"

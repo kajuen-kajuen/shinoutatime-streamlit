@@ -44,9 +44,11 @@ RESULTS_KEY = "song_list_results"
 # 下のページ番号を押したあと、表の先頭まで画面を戻すスクリプト(固定の文字列。データは入れない)。
 # nonce を入れて毎回違う文字列にする(同じ文字列だと、続けて押したときに作り直されず動かない)。
 # 画面の上に固定の帯(Streamlit のヘッダー)があり、先頭の件数の文が隠れるので、その分の余白(scroll-margin-top)を取る
+# st.html のスクリプトはアプリの文書の中で動くので、document から探す(Streamlit Cloud はアプリを iframe に入れて出すため、
+# window.parent.document だと外側のページを探してしまい、本番では何もしなかった)
 SCROLL_TO_RESULTS_SCRIPT = """<script>/* {nonce} */
 (function () {{
-  var box = window.parent.document.querySelector(".st-key-{key}");
+  var box = document.querySelector(".st-key-{key}");
   if (box) {{
     box.style.scrollMarginTop = "5rem";
     box.scrollIntoView({{block: "start"}});
