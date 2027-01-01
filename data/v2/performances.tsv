@@ -1,6 +1,6 @@
 content_id	seq	start	song_id	style	part	note
 yt:GCPQdrTeymo	10	0:00:00	s0003			
-yt:-tX9l6vZRvM	10	0:00:00	s0003			
+yt:-tX9l6vZRvM	10	0:00:00	s0003			ティザー(yt:GCPQdrTeymo)と同じ音源の縦長版
 yt:xmK-nH1zsM8	10	0:00:00	s0012			
 yt:1QrJOhwbLPY	10	0:00:00	s0013			
 yt:13rvf1O8kT8	10	0:00:00	s0014			
@@ -367,12 +367,12 @@ yt:cHLqE4AOOjI	100	0:58:27	s0114
 yt:cHLqE4AOOjI	110	1:03:52	s0017			
 yt:T-8WV6tiVRc	10	0:00:00	s0263			
 yt:iWDyUby9S4M	10	0:00:00	s0273			
-yt:wY3z5W9B8N0	10	0:08:16	s0274			
+yt:wY3z5W9B8N0	10	0:08:21	s0274			
 yt:wY3z5W9B8N0	20	0:16:19	s0275			
 yt:wY3z5W9B8N0	30	0:24:20	s0276			
 yt:wY3z5W9B8N0	40	0:31:26	s0277			
 yt:wY3z5W9B8N0	50	0:38:56	s0278			
-yt:wY3z5W9B8N0	60	0:46:39	s0279			
+yt:wY3z5W9B8N0	60	0:46:43	s0279			
 yt:wY3z5W9B8N0	70	0:56:50	s0280			
 yt:wY3z5W9B8N0	80	1:03:50	s0281			
 yt:wY3z5W9B8N0	90	1:11:54	s0282			
@@ -383,7 +383,7 @@ yt:wY3z5W9B8N0	130	1:48:54	s0286
 yt:wY3z5W9B8N0	140	1:57:52	s0287			
 yt:-qUjqO5Z_JU	10	0:00:00	s0273			
 yt:KRA288BYco0	10	0:00:00	s0211			
-yt:IR1-krYPphE	10	0:00:00	s0224			
+yt:IR1-krYPphE	10	0:00:00	s0224			弾き語り歌枠(yt:wEZHgaS4eCg)の切り抜き
 yt:Qmon2bayBWo	10	0:00:00	s0288			
 yt:UhIJMxJCcSo	10	0:04:23	s0068			
 yt:UhIJMxJCcSo	20	0:11:16	s0031			
@@ -399,7 +399,7 @@ yt:UhIJMxJCcSo	110	1:24:16	s0035
 yt:c-DJVOHuDzM	10	0:00:00	s0215			
 yt:PDfzdlcsxB4	10	0:24:15	s0290			
 yt:PDfzdlcsxB4	20	0:30:58	s0079			
-yt:0XaXvGd_8Fs	10	0:00:00	s0223			
+yt:0XaXvGd_8Fs	10	0:00:00	s0223			弾き語り歌枠(yt:wEZHgaS4eCg)の切り抜き
 yt:4bk0f1kqcqo	10	0:00:00	s0291			
 yt:rlX5xCozVnE	10	0:00:00	s0291			
 yt:l_zkzI3lkY8	10	0:00:00	s0292			
@@ -542,7 +542,7 @@ yt:rjOy6A4c68o	200	2:37:40	s0114
 yt:rjOy6A4c68o	210	2:48:21	s0075			
 yt:rjOy6A4c68o	220	2:53:30	s0038			
 yt:JdIhEjDJiNU	10	0:20:34	s0358			
-yt:UFe2vo6mqnc	10	0:00:00	s0015			
+yt:UFe2vo6mqnc	10	0:00:00	s0015			歌ってみた(yt:jHbX2XZ4xCQ)の一部
 yt:60I9yNfdOI0	10	0:00:00	s0359			
 yt:gK299gv5jpM	10	0:00:00	s0355			
 yt:mtYBojHdeIM	10	0:00:00	s0359			
@@ -681,7 +681,7 @@ yt:Cs48limSzrE	80	1:02:11	s0363
 yt:Cs48limSzrE	90	1:15:46	s0407			
 yt:Cs48limSzrE	100	1:22:37	s0070			
 yt:Cs48limSzrE	110	1:32:20	s0408			
-yt:qTRoniWqYUs	10	0:25:33	s0409			
+yt:qTRoniWqYUs	10	0:22:59	s0409			
 yt:gi-LBrZQM-M	10	0:00:00	s0410			
 yt:w8cj1TZhgIM	10	0:06:37	s0411			
 yt:w8cj1TZhgIM	20	0:12:35	s0412			
@@ -691,7 +691,7 @@ yt:w8cj1TZhgIM	50	0:37:31	s0414
 yt:w8cj1TZhgIM	60	0:48:30	s0415			
 yt:w8cj1TZhgIM	70	0:56:28	s0416	弾き語り		
 yt:w8cj1TZhgIM	80	1:04:01	s0410			
-yt:NmkrkJkZJeg	10	0:00:00	s0410			
+yt:NmkrkJkZJeg	10	0:00:00	s0410			MV(yt:gi-LBrZQM-M)の一部
 yt:8eShd7lbOHQ	10	0:08:23	s0288			
 yt:8eShd7lbOHQ	20	0:17:50	s0010			
 yt:8eShd7lbOHQ	30	0:24:28	s0027			
@@ -973,7 +973,7 @@ yt:YC2XfDeeAQI	110	1:24:10	s0512
 yt:YC2XfDeeAQI	120	1:34:07	s0060			
 yt:YC2XfDeeAQI	130	1:41:04	s0019			
 yt:YC2XfDeeAQI	140	1:46:23	s0289			
-yt:wsE1glmAIos	10	0:00:00	s0502			
+yt:wsE1glmAIos	10	0:00:00	s0502			歌ってみた(yt:Nn7QbuXIdlw)の一部
 yt:LCnTEtFiELE	10	0:00:00	s0410			
 yt:h9yyUj584EA	10	0:05:46	s0070			
 yt:h9yyUj584EA	20	0:13:35	s0014			
@@ -1495,8 +1495,8 @@ yt:RKPRcfFPZmQ	10	0:00:00	s0606
 yt:11yLn8SO6Xg	10	0:10:00	s0003			
 yt:11yLn8SO6Xg	20	0:11:25	s0091			
 yt:11yLn8SO6Xg	30	0:20:22	s0411			
-yt:11yLn8SO6Xg	40	0:36:47	s0015			
-yt:11yLn8SO6Xg	50	0:42:19	s0001			
+yt:11yLn8SO6Xg	40	0:36:47	s0015	弾き語り		
+yt:11yLn8SO6Xg	50	0:42:19	s0001	弾き語り		
 yt:11yLn8SO6Xg	60	0:51:16	s0410			
 yt:11yLn8SO6Xg	70	1:04:38	s0607			
 yt:3k1-aa4MMXc	10	0:14:39	s0003			
@@ -2106,7 +2106,7 @@ yt:5HmM1qR9GkI	150	1:52:14	s0725
 yt:5HmM1qR9GkI	160	2:00:10	s0452		1chorus	
 yt:5HmM1qR9GkI	170	2:02:17	s0726			
 yt:5HmM1qR9GkI	180	2:07:12	s0622			
-yt:5HmM1qR9GkI	190	2:14:29	s0727			
+yt:5HmM1qR9GkI	190	2:14:29	s0727			デュエットの2役を1人で歌い分け
 yt:5HmM1qR9GkI	200	2:18:53	s0590			
 yt:5HmM1qR9GkI	210	2:26:26	s0728			しのぴエディション
 yt:5HmM1qR9GkI	220	2:40:43	s0118			
@@ -2195,17 +2195,17 @@ yt:uRZqplJZ58Y	60	0:44:59	s0037
 yt:uRZqplJZ58Y	70	0:52:25	s0574			
 yt:uRZqplJZ58Y	80	1:00:19	s0739			
 yt:uRZqplJZ58Y	90	1:09:32	s0506			
-yt:Yq5Rwowh1b0	10	0:10:01	s0363			弾き語り
+yt:Yq5Rwowh1b0	10	0:10:01	s0363	弾き語り		
 yt:Yq5Rwowh1b0	20	0:19:55	s0001			
 yt:Yq5Rwowh1b0	30	0:30:40	s0659			
-yt:Yq5Rwowh1b0	40	0:40:52	s0126			弾き語り
-yt:Yq5Rwowh1b0	50	0:49:39	s0241			弾き語り
+yt:Yq5Rwowh1b0	40	0:40:52	s0126	弾き語り		
+yt:Yq5Rwowh1b0	50	0:49:39	s0241	弾き語り		
 yt:Yq5Rwowh1b0	60	0:58:19	s0413			
 yt:Yq5Rwowh1b0	70	1:04:30	s0607			
-yt:Yq5Rwowh1b0	80	1:13:35	s0065			弾き語り
+yt:Yq5Rwowh1b0	80	1:13:35	s0065	弾き語り		
 yt:Yq5Rwowh1b0	90	1:20:09	s0509			
-yt:Yq5Rwowh1b0	100	1:32:41	s0542			弾き語り
-yt:Yq5Rwowh1b0	110	1:43:16	s0259			弾き語り
+yt:Yq5Rwowh1b0	100	1:32:41	s0542	弾き語り		
+yt:Yq5Rwowh1b0	110	1:43:16	s0259	弾き語り		
 yt:Yq5Rwowh1b0	120	1:53:04	s0410			
 yt:rHzBEOLPL04	10	0:05:54	s0113			
 yt:rHzBEOLPL04	20	0:14:33	s0054			
@@ -2243,9 +2243,9 @@ yt:yTELu9wmtMI	50	0:53:10	s0305
 yt:yTELu9wmtMI	60	1:02:56	s0754	音源		
 yt:_xHdFwpUGK8	10	0:39:37	s0755			
 yt:_xHdFwpUGK8	20	1:28:55	s0756			
-yt:_xHdFwpUGK8	30	2:02:13	s0265			
+yt:_xHdFwpUGK8	30	2:02:58	s0265			
 yt:BcYvEoPssLw	10	0:00:00	s0754			MV(yt:S2CyR7ki_tw)の一部
-goods:oshiv-s2-3	10		s0140	音源		ヴィレッジヴァンガード「推しV」第2シーズン第3弾の限定カバー(グッズのダウンロードカードで入手)
+goods:oshiv-s2-3	10		s0140			ヴィレッジヴァンガード「推しV」第2シーズン第3弾の限定カバー(グッズのダウンロードカードで入手)
 yt:zo4JBMO28Jw	10	1:33:47	s0265			
 yt:-U8P_byeHYY	10	0:07:39	s0073			
 yt:-U8P_byeHYY	20	0:15:46	s0302			
@@ -2270,9 +2270,9 @@ yt:P2x9xSejoe8	30	0:30:57	s0771
 yt:P2x9xSejoe8	40	0:42:42	s0772			
 yt:qD0cm98arbA	10	1:43:45	s0265			
 yt:1JP-UR_4vl4	10	2:06:27	s0556			
-yt:1JP-UR_4vl4	20	3:01:46	s0265			
+yt:1JP-UR_4vl4	20	3:02:42	s0265			
 yt:iFtZeSdRabk	10	0:00:00	s0119			
-yt:nhIgPhne7SE	10	1:57:36	s0265			
+yt:nhIgPhne7SE	10	1:58:03	s0265			
 yt:nhIgPhne7SE	20	2:19:40	s0773			
 yt:7CT2gvny84E	10	0:03:58	s0774			
 yt:7CT2gvny84E	20	0:28:39	s0775			
@@ -2299,9 +2299,9 @@ yt:8wBaEyxiABk	20	1:48:46	s0265
 yt:p3HP-XEVMl4	10	0:05:17	s0759			
 yt:p3HP-XEVMl4	20	0:12:29	s0761			
 yt:p3HP-XEVMl4	30	0:18:15	s0762			
-yt:p3HP-XEVMl4	40	0:23:02	s0068			弾き語り
-yt:p3HP-XEVMl4	50	0:30:31	s0428			弾き語り
-yt:p3HP-XEVMl4	60	0:38:28	s0560			弾き語り
+yt:p3HP-XEVMl4	40	0:23:02	s0068	弾き語り		
+yt:p3HP-XEVMl4	50	0:30:31	s0428	弾き語り		
+yt:p3HP-XEVMl4	60	0:38:28	s0560	弾き語り		
 yt:p3HP-XEVMl4	70	0:43:59	s0072			
 yt:p3HP-XEVMl4	80	0:50:51	s0763			
 yt:p3HP-XEVMl4	90	0:55:56	s0764			
@@ -2350,7 +2350,7 @@ zan:10889-3	20		s0754
 zan:10889-3	30		s0792			宗谷いちか・龍ヶ崎リン・茜音カンナと4人
 zan:10889-3	40		s0332			ななしいんく全体曲(第三公演のアーカイブ)
 yt:IZJHK098yC8	10	0:25:29	s0807			
-goods:nanashi-ao	10		s0793	音源		「碧」の4曲目(花奏かのん作詞作曲・プロデュース。購入者限定の音源)。クロスフェード動画(2026-10-30 公開)で一部を試聴できる
+goods:nanashi-ao	10		s0793			「碧」の4曲目(花奏かのん作詞作曲・プロデュース。購入者限定の音源)。クロスフェード動画(2026-10-30 公開)で一部を試聴できる
 yt:MbxzeLC1gM4	10	0:07:51	s0287			
 yt:MbxzeLC1gM4	20	0:14:03	s0499			
 yt:MbxzeLC1gM4	30	0:21:16	s0444			
