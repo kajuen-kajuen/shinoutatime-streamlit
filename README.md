@@ -70,7 +70,7 @@ VTuber「幽音しの」さんの配信で歌唱された楽曲を検索・閲�
 
 ## 技術スタック
 
-- **言語・画面**: Python 3.14、[Streamlit](https://streamlit.io/) 1.66、pandas
+- **言語・画面**: Python 3.14、[Streamlit](https://streamlit.io/) 1.69、pandas
 - **データ**: TSV(UTF-8・タブ区切り)。データベースは使わない。画面は外部の API を使わない
 - **公開**: Streamlit Community Cloud
 
