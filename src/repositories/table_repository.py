@@ -125,7 +125,8 @@ class TableRepository:
         # 1. 準備: ファイルに触れる前に、5つを整えて並べ直す
         prepared: List[Tuple[TableSchema, pd.DataFrame]] = []
         for schema in ALL_SCHEMAS:
-            df = dataset[schema.name].reindex(columns=list(schema.columns)).fillna("").astype(str)
+            # 無かった列は数値(NaN)の列になる。pandas は数値の列を "" で埋められなくなるので、先に object にする
+            df = dataset[schema.name].reindex(columns=list(schema.columns)).astype(object).fillna("").astype(str)
             prepared.append((schema, sort_table(schema.name, df, dataset)))
         try:
             originals = self._write_temporaries(prepared)  # 2. 書く

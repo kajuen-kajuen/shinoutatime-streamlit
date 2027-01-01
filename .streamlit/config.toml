@@ -6,3 +6,7 @@ backgroundColor="#FFFFFF" # アプリのメイン背景色
 secondaryBackgroundColor="#E0F2F7" # サイドバーや一部のブロック要素の背景色 (ゴーストブルーに合う明るい色)
 textColor="#31333F" # テキストのメインカラー（読みやすい濃い色）
 font="sans serif"
+# Streamlit の版を上げても見た目が変わらないように、以前の既定の値を指定する
+linkColor="#0054a3" # 本文と表のリンクの色
+showWidgetBorder=false # 入力欄の枠線は出さない
+showSidebarBorder=false # サイドバーの右の枠線は出さない
